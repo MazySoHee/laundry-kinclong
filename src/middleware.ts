@@ -73,5 +73,7 @@ export async function middleware(request: NextRequest) {
 // Tentukan halaman mana saja yang dijaga oleh Middleware
 // (abaikan file gambar, css, dan api agar website tetap cepat)
 export const config = {
-  matcher: ['/login', '/kasir/:path*', '/dashboard/:path*'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|og-image\\.png|icon\\.png|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
 }
