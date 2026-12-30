@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 
 const inputClass =
-  'min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base font-medium text-slate-900 placeholder:text-slate-400 outline-none transition-colors duration-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 motion-reduce:transition-none'
+  'min-h-11 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-base font-medium text-slate-900 placeholder:text-slate-400 outline-none transition-colors duration-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 motion-reduce:transition-none'
 
 export default function OperationalSettingsPage() {
   const supabase = useMemo(() => createClient(), [])
@@ -61,7 +61,7 @@ export default function OperationalSettingsPage() {
     const ex = Number(expressCap)
 
     if (!Number.isFinite(k) || k <= 0 || !Number.isFinite(s) || s <= 0 || !Number.isFinite(ex) || ex <= 0) {
-      show('error', 'Semua nilai kapasitas harus berupa angka lebih dari 0.')
+      show('error', 'Semua nilai kapasitas harus berupa angka lebih dari 0')
       return
     }
 
@@ -89,7 +89,7 @@ export default function OperationalSettingsPage() {
   return (
     <div className="min-h-dvh bg-slate-50">
       <AppHeader
-        title="Kapasitas Operasional"
+        title="Kapasitas operasional"
         subtitle="Atur batas pengerjaan harian untuk estimasi otomatis"
         icon={Sliders}
         action={
@@ -110,7 +110,7 @@ export default function OperationalSettingsPage() {
             className="rounded-2xl border border-red-200 bg-red-50 px-4 py-10 text-center"
           >
             <AlertCircle className="mx-auto mb-2 h-8 w-8 text-red-500" aria-hidden="true" />
-            <p className="font-medium text-red-800">Gagal memuat pengaturan kapasitas.</p>
+            <p className="font-medium text-red-800">Gagal memuat pengaturan kapasitas</p>
             <button
               onClick={() => {
                 setLoading(true)
@@ -128,8 +128,8 @@ export default function OperationalSettingsPage() {
           >
             <div>
               <label htmlFor="kiloan-cap" className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-slate-800">
-                <Scale className="h-4 w-4 text-teal-600" aria-hidden="true" />
-                Kapasitas Laundry Kiloan per Hari (kg)
+                <Scale className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                Kapasitas laundry kiloan per hari (kg)
               </label>
               <input
                 id="kiloan-cap"
@@ -142,14 +142,14 @@ export default function OperationalSettingsPage() {
                 className={inputClass}
               />
               <p className="mt-1 text-xs text-slate-500">
-                Jika total antrean aktif melebihi batas ini, estimasi selesai otomatis bertambah hari.
+                Jika total antrean aktif melebihi batas ini, estimasi selesai otomatis bertambah hari
               </p>
             </div>
 
             <div>
               <label htmlFor="satuan-cap" className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-slate-800">
-                <Shirt className="h-4 w-4 text-teal-600" aria-hidden="true" />
-                Kapasitas Laundry Satuan per Hari (poin/item)
+                <Shirt className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                Kapasitas laundry satuan per hari (poin/item)
               </label>
               <input
                 id="satuan-cap"
@@ -162,14 +162,14 @@ export default function OperationalSettingsPage() {
                 className={inputClass}
               />
               <p className="mt-1 text-xs text-slate-500">
-                Menghitung jumlah item dikalikan bobot kompleksitas layanan satuan.
+                Menghitung jumlah item dikalikan bobot kompleksitas layanan satuan
               </p>
             </div>
 
             <div>
               <label htmlFor="express-cap" className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-slate-800">
-                <Zap className="h-4 w-4 text-orange-500" aria-hidden="true" />
-                Kapasitas Same Day & Instant per Hari (slot)
+                <Zap className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                Kapasitas same day & instant per hari (slot)
               </label>
               <input
                 id="express-cap"
@@ -182,7 +182,7 @@ export default function OperationalSettingsPage() {
                 className={inputClass}
               />
               <p className="mt-1 text-xs text-slate-500">
-                Jika slot express penuh, estimasi layanan kilat otomatis menambah waktu tunggu (jam).
+                Jika slot express penuh, estimasi layanan kilat otomatis menambah waktu tunggu (jam)
               </p>
             </div>
 
@@ -190,7 +190,7 @@ export default function OperationalSettingsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition duration-200 hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-base font-semibold text-slate-950 transition-[background-color,scale] duration-150 hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? (
                   <>
@@ -198,7 +198,7 @@ export default function OperationalSettingsPage() {
                   </>
                 ) : (
                   <>
-                    <Save className="h-5 w-5" aria-hidden="true" /> Simpan Kapasitas
+                    <Save className="h-5 w-5" aria-hidden="true" /> Simpan kapasitas
                   </>
                 )}
               </button>

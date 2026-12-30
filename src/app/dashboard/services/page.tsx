@@ -58,9 +58,9 @@ const inputClass = (hasError: boolean) =>
   }`
 
 const chipClass = (active: boolean) =>
-  `inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-xl border px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 motion-reduce:transition-none ${
+  `inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-xl border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 motion-reduce:transition-none ${
     active
-      ? 'border-teal-600 bg-teal-600 text-white'
+      ? 'border-teal-700 bg-teal-700 text-white'
       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
   }`
 
@@ -197,10 +197,10 @@ export default function ServicesPage() {
 
   function validate(): FormErrors {
     const e: FormErrors = {}
-    if (!form.name.trim()) e.name = 'Nama layanan wajib diisi.'
-    if (!form.price || Number(form.price) <= 0) e.price = 'Harga harus lebih dari 0.'
-    if (!form.unit.trim()) e.unit = 'Satuan wajib diisi.'
-    if (!form.estimated_days.trim()) e.estimated_days = 'Estimasi wajib diisi.'
+    if (!form.name.trim()) e.name = 'Nama layanan wajib diisi'
+    if (!form.price || Number(form.price) <= 0) e.price = 'Harga harus lebih dari 0'
+    if (!form.unit.trim()) e.unit = 'Satuan wajib diisi'
+    if (!form.estimated_days.trim()) e.estimated_days = 'Estimasi wajib diisi'
     return e
   }
 
@@ -231,7 +231,7 @@ export default function ServicesPage() {
       return
     }
 
-    show('success', editingId ? 'Layanan berhasil diperbarui.' : 'Layanan berhasil ditambahkan.')
+    show('success', editingId ? 'Layanan berhasil diperbarui' : 'Layanan berhasil ditambahkan')
     closeForm()
     fetchServices()
   }
@@ -247,7 +247,7 @@ export default function ServicesPage() {
       return
     }
 
-    show('success', `Layanan "${deleteTarget.name}" dihapus.`)
+    show('success', `Layanan "${deleteTarget.name}" dihapus`)
     setDeleteTarget(null)
     fetchServices()
   }
@@ -261,14 +261,14 @@ export default function ServicesPage() {
   return (
     <div className="min-h-dvh bg-slate-50">
       <AppHeader
-        title="Layanan & Harga"
+        title="Layanan & harga"
         subtitle="Kelola daftar layanan laundry"
         icon={Tags}
         action={
           <Link href="/dashboard" className={headerButtonClass}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Dashboard</span>
-            <span className="sr-only sm:hidden">Kembali ke Dashboard</span>
+            <span className="sr-only sm:hidden">Kembali ke dashboard</span>
           </Link>
         }
       />
@@ -301,9 +301,9 @@ export default function ServicesPage() {
 
           <button
             onClick={openAdd}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition duration-200 hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-slate-950 transition-[background-color,scale] duration-150 hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
-            <Plus className="h-4 w-4" aria-hidden="true" /> Tambah Layanan
+            <Plus className="h-4 w-4" aria-hidden="true" /> Tambah layanan
           </button>
         </div>
 
@@ -322,7 +322,7 @@ export default function ServicesPage() {
             className="rounded-2xl border border-red-200 bg-red-50 px-4 py-12 text-center"
           >
             <AlertCircle className="mx-auto mb-2 h-8 w-8 text-red-500" aria-hidden="true" />
-            <p className="font-medium text-red-800">Daftar layanan gagal dimuat.</p>
+            <p className="font-medium text-red-800">Daftar layanan gagal dimuat</p>
             <button
               onClick={retry}
               className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-red-700 shadow-sm ring-1 ring-red-200 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
@@ -337,78 +337,64 @@ export default function ServicesPage() {
               {services.length === 0 ? 'Belum ada layanan' : 'Tidak ada layanan di kategori ini'}
             </p>
             <p className="mt-1 text-sm text-slate-600">
-              Tambahkan layanan agar kasir bisa memilihnya saat input order.
+              Tambahkan layanan agar kasir bisa memilihnya saat input order
             </p>
             <button
               onClick={openAdd}
-              className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-teal-600 px-4 text-sm font-semibold text-white hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+              className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" /> Tambah Layanan
+              <Plus className="h-4 w-4" aria-hidden="true" /> Tambah layanan
             </button>
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((s) => {
-              const isKiloan = s.category === 'kiloan'
-              return (
-                <article
-                  key={s.id}
-                  className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                          isKiloan ? 'bg-cyan-50 text-cyan-600' : 'bg-amber-50 text-amber-600'
-                        }`}
-                      >
-                        <ServiceIcon name={s.name} category={s.category} className="h-5 w-5" />
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="truncate font-semibold text-slate-800">{s.name}</h2>
-                        <span
-                          className={`mt-0.5 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${
-                            isKiloan
-                              ? 'border-cyan-200 bg-cyan-50 text-cyan-700'
-                              : 'border-amber-200 bg-amber-50 text-amber-700'
-                          }`}
-                        >
-                          <ServiceIcon name={s.name} category={s.category} className="h-3 w-3" />
-                          {s.category}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="-mr-2 -mt-1 flex shrink-0">
-                      <button
-                        onClick={() => openEdit(s)}
-                        aria-label={`Edit layanan ${s.name}`}
-                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-slate-500 transition-colors duration-200 hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 motion-reduce:transition-none"
-                      >
-                        <Pencil className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                      <button
-                        onClick={() => setDeleteTarget(s)}
-                        aria-label={`Hapus layanan ${s.name}`}
-                        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-slate-500 transition-colors duration-200 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 motion-reduce:transition-none"
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </button>
+            {visible.map((s) => (
+              <article
+                key={s.id}
+                className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <ServiceIcon
+                      name={s.name}
+                      category={s.category}
+                      className="h-5 w-5 shrink-0 text-slate-500"
+                    />
+                    <div className="min-w-0">
+                      <h2 className="truncate font-semibold text-slate-800">{s.name}</h2>
+                      <p className="text-xs capitalize text-slate-500">{s.category}</p>
                     </div>
                   </div>
+                  <div className="-mr-2 -mt-1 flex shrink-0">
+                    <button
+                      onClick={() => openEdit(s)}
+                      aria-label={`Edit layanan ${s.name}`}
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-slate-500 transition-colors duration-200 hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 motion-reduce:transition-none"
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      onClick={() => setDeleteTarget(s)}
+                      aria-label={`Hapus layanan ${s.name}`}
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-slate-500 transition-colors duration-200 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 motion-reduce:transition-none"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
 
-                  <div className="mt-4 flex items-end justify-between gap-2 border-t border-slate-100 pt-4">
-                    <p className="text-lg font-bold tabular-nums text-slate-800">
-                      {rupiah(s.price)}
-                      <span className="text-sm font-normal text-slate-500"> / {s.unit}</span>
-                    </p>
-                    <p className="flex items-center gap-1.5 text-sm text-slate-600">
-                      <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                      {s.estimated_days}
-                    </p>
-                  </div>
-                </article>
-              )
-            })}
+                <div className="mt-4 flex items-end justify-between gap-2 border-t border-slate-100 pt-4">
+                  <p className="text-lg font-semibold tabular-nums text-slate-800">
+                    {rupiah(s.price)}
+                    <span className="text-sm font-normal text-slate-500"> / {s.unit}</span>
+                  </p>
+                  <p className="flex items-center gap-1.5 text-sm text-slate-600">
+                    <Clock className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    {s.estimated_days}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </main>
@@ -428,8 +414,8 @@ export default function ServicesPage() {
             className="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl"
           >
             <div className="mb-5 flex items-center justify-between">
-              <h2 id="form-title" className="text-lg font-bold text-slate-800">
-                {editingId ? 'Edit Layanan' : 'Tambah Layanan'}
+              <h2 id="form-title" className="text-lg font-semibold text-slate-800">
+                {editingId ? 'Edit layanan' : 'Tambah layanan'}
               </h2>
               <button
                 onClick={closeForm}
@@ -441,7 +427,7 @@ export default function ServicesPage() {
             </div>
 
             <form onSubmit={handleSave} noValidate className="space-y-4">
-              <Field id="f-name" label="Nama Layanan" error={errors.name} helper="Contoh: Cuci Kering Setrika">
+              <Field id="f-name" label="Nama layanan" error={errors.name} helper="Contoh: Cuci Kering Setrika">
                 <input
                   id="f-name"
                   ref={nameRef}
@@ -496,7 +482,7 @@ export default function ServicesPage() {
 
               <Field
                 id="f-days"
-                label="Estimasi Selesai"
+                label="Estimasi selesai"
                 error={errors.estimated_days}
                 helper="Contoh: 2 hari"
               >
@@ -521,7 +507,7 @@ export default function ServicesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition duration-200 hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100"
+                  className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 text-sm font-semibold text-slate-950 transition-[background-color,scale] duration-150 hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100"
                 >
                   {saving ? (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -551,10 +537,7 @@ export default function ServicesPage() {
             aria-describedby="del-desc"
             className="w-full rounded-t-2xl bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-xl sm:max-w-sm sm:rounded-2xl"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
-              <Trash2 className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <h2 id="del-title" className="text-lg font-bold text-slate-800">
+            <h2 id="del-title" className="text-lg font-semibold text-slate-800">
               Hapus layanan?
             </h2>
             <p id="del-desc" className="mt-1 text-sm text-slate-600">

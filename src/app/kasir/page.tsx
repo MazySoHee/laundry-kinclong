@@ -28,10 +28,6 @@ import {
   Printer,
   CheckCircle2,
   Loader2,
-  User,
-  Phone,
-  FileText,
-  CreditCard,
   CalendarClock,
   ShoppingBag,
   AlertCircle,
@@ -68,7 +64,7 @@ const DEFAULT_SETTINGS: OperationalSettings = {
 }
 
 const inputClass = (hasError?: boolean) =>
-  `min-h-11 w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 outline-none transition-colors duration-200 focus:ring-2 motion-reduce:transition-none ${
+  `min-h-11 w-full rounded-xl border bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-400 outline-none transition-colors duration-200 focus:ring-2 motion-reduce:transition-none ${
     hasError
       ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
       : 'border-slate-200 focus:border-teal-500 focus:ring-teal-100'
@@ -197,18 +193,18 @@ export default function KasirPage() {
     e.preventDefault()
 
     if (cart.length === 0) {
-      show('error', 'Pilih minimal 1 layanan terlebih dahulu.')
+      show('error', 'Pilih minimal 1 layanan terlebih dahulu')
       return
     }
     if (!customerName.trim()) {
-      show('error', 'Nama pelanggan wajib diisi.')
+      show('error', 'Nama pelanggan wajib diisi')
       return
     }
 
     const phoneCheck = validateIndonesianPhone(customerPhone)
     if (!phoneCheck.valid) {
-      setPhoneError(phoneCheck.error ?? 'Nomor WhatsApp tidak valid.')
-      show('error', phoneCheck.error ?? 'Nomor WhatsApp tidak valid.')
+      setPhoneError(phoneCheck.error ?? 'Nomor WhatsApp tidak valid')
+      show('error', phoneCheck.error ?? 'Nomor WhatsApp tidak valid')
       return
     }
 
@@ -261,7 +257,7 @@ export default function KasirPage() {
     setNotes('')
     setNow(new Date())
     loadData()
-    show('success', `Order ${invoiceNumber} berhasil disimpan!`)
+    show('success', `Order ${invoiceNumber} berhasil disimpan`)
   }
 
   async function handleLogout() {
@@ -280,7 +276,7 @@ export default function KasirPage() {
             <div className="flex items-center gap-2">
               <Link href="/kasir/orders" className={headerButtonClass}>
                 <ClipboardList className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Daftar Cucian</span>
+                <span className="hidden sm:inline">Daftar cucian</span>
               </Link>
               <button onClick={handleLogout} className={headerButtonClass}>
                 <LogOut className="h-4 w-4" aria-hidden="true" />
@@ -300,9 +296,9 @@ export default function KasirPage() {
                     key={cat}
                     type="button"
                     onClick={() => setCategoryFilter(cat)}
-                    className={`min-h-10 cursor-pointer rounded-xl border px-3.5 text-sm font-medium capitalize transition-colors ${
+                    className={`min-h-10 cursor-pointer rounded-xl border px-4 text-sm font-medium capitalize transition-colors ${
                       categoryFilter === cat
-                        ? 'border-teal-600 bg-teal-600 text-white'
+                        ? 'border-teal-700 bg-teal-700 text-white'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -324,7 +320,7 @@ export default function KasirPage() {
             ) : loadError ? (
               <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
                 <AlertCircle className="mx-auto mb-2 h-7 w-7 text-red-500" />
-                <p className="text-sm font-medium text-red-800">Gagal memuat daftar layanan.</p>
+                <p className="text-sm font-medium text-red-800">Gagal memuat daftar layanan</p>
                 <button
                   onClick={() => {
                     setLoading(true)
@@ -337,47 +333,40 @@ export default function KasirPage() {
               </div>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
-                {filteredServices.map((svc) => {
-                  const isKiloan = svc.category.toLowerCase() === 'kiloan'
-                  return (
-                    <button
-                      key={svc.id}
-                      type="button"
-                      onClick={() => addToCart(svc)}
-                      className="flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-sm transition hover:border-teal-400 hover:shadow-md active:scale-[0.99]"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
-                          <div
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                              isKiloan ? 'bg-teal-50 text-teal-600' : 'bg-amber-50 text-amber-600'
-                            }`}
-                          >
-                            <ServiceIcon name={svc.name} category={svc.category} className="h-5 w-5" />
-                          </div>
-                          <div>
-                            <h3 className="font-semibold text-slate-800">{svc.name}</h3>
-                            <span className="text-xs capitalize text-slate-500">{svc.category}</span>
-                          </div>
+                {filteredServices.map((svc) => (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    onClick={() => addToCart(svc)}
+                    className="flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-sm transition-[border-color,scale] duration-150 hover:border-teal-400 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <ServiceIcon
+                          name={svc.name}
+                          category={svc.category}
+                          className="h-5 w-5 shrink-0 text-slate-500"
+                        />
+                        <div>
+                          <h3 className="font-semibold text-slate-800">{svc.name}</h3>
+                          <span className="text-xs capitalize text-slate-500">{svc.category}</span>
                         </div>
-                        <span className="rounded-lg bg-teal-50 p-1.5 text-teal-700">
-                          <Plus className="h-4 w-4" />
-                        </span>
                       </div>
+                      <Plus className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+                    </div>
 
-                      <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-3">
-                        <p className="text-base font-bold tabular-nums text-slate-800">
-                          {rupiah(svc.price)}{' '}
-                          <span className="text-xs font-normal text-slate-500">/ {svc.unit}</span>
-                        </p>
-                        <p className="flex items-center gap-1 text-xs text-slate-500">
-                          <Clock className="h-3.5 w-3.5" />
-                          Dasar: {svc.duration}
-                        </p>
-                      </div>
-                    </button>
-                  )
-                })}
+                    <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-3">
+                      <p className="text-base font-semibold tabular-nums text-slate-800">
+                        {rupiah(svc.price)}{' '}
+                        <span className="text-xs font-normal text-slate-500">/ {svc.unit}</span>
+                      </p>
+                      <p className="flex items-center gap-1 text-xs text-slate-500">
+                        <Clock className="h-4 w-4" />
+                        Dasar: {svc.duration}
+                      </p>
+                    </div>
+                  </button>
+                ))}
               </div>
             )}
           </section>
@@ -386,14 +375,14 @@ export default function KasirPage() {
           <section className="lg:col-span-5" aria-label="Ringkasan nota">
             <form
               onSubmit={handleCheckout}
-              className="sticky top-6 space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
+              className="lg:sticky lg:top-23 space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
             >
-              <h2 className="text-lg font-bold text-slate-800">Ringkasan Nota</h2>
+              <h2 className="text-lg font-semibold text-slate-800">Ringkasan nota</h2>
 
               {/* Keranjang */}
               {cart.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-sm text-slate-500">
-                  Klik layanan di sebelah kiri untuk menambahkan ke nota.
+                  Pilih layanan untuk menambahkannya ke nota
                 </p>
               ) : (
                 <ul className="divide-y divide-slate-100">
@@ -412,7 +401,7 @@ export default function KasirPage() {
                           className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
                           aria-label="Kurangi"
                         >
-                          <Minus className="h-3.5 w-3.5" />
+                          <Minus className="h-4 w-4" />
                         </button>
                         <input
                           type="number"
@@ -428,12 +417,12 @@ export default function KasirPage() {
                           className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
                           aria-label="Tambah"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-4 w-4" />
                         </button>
                         <button
                           type="button"
                           onClick={() => updateQty(item.service_id, 0)}
-                          className="ml-1 text-slate-400 hover:text-red-500"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-red-500"
                           aria-label="Hapus item"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -446,17 +435,17 @@ export default function KasirPage() {
 
               {/* Estimasi Selesai Dinamis (Wajib tampil sebelum checkout) */}
               {estimation && (
-                <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-teal-800">
-                    <CalendarClock className="h-4 w-4 text-teal-600" />
-                    Estimasi Tanggal Selesai
+                <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
+                  <div className="flex items-center gap-2 text-sm font-medium text-teal-800">
+                    <CalendarClock className="h-4 w-4" />
+                    Estimasi tanggal selesai
                   </div>
-                  <p className="mt-1 text-base font-bold text-teal-950">
+                  <p className="mt-1 text-base font-semibold text-teal-950">
                     {formatDateTimeID(estimation.estimatedDate)}
                   </p>
                   <ul className="mt-1.5 space-y-0.5 text-xs text-teal-800/90">
                     {estimation.notes.map((n, i) => (
-                      <li key={i}>• {n}</li>
+                      <li key={i}>{n}</li>
                     ))}
                   </ul>
                 </div>
@@ -465,8 +454,8 @@ export default function KasirPage() {
               {/* Input Pelanggan */}
               <div className="space-y-3 border-t border-slate-100 pt-3">
                 <div>
-                  <label htmlFor="cust-name" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                    <User className="h-3.5 w-3.5" /> Nama Pelanggan *
+                  <label htmlFor="cust-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+                    Nama pelanggan *
                   </label>
                   <input
                     id="cust-name"
@@ -480,8 +469,8 @@ export default function KasirPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="cust-phone" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                    <Phone className="h-3.5 w-3.5" /> Nomor WhatsApp (Angka 0-9) *
+                  <label htmlFor="cust-phone" className="mb-1.5 block text-sm font-medium text-slate-700">
+                    Nomor WhatsApp *
                   </label>
                   <input
                     id="cust-phone"
@@ -498,13 +487,13 @@ export default function KasirPage() {
                   {phoneError ? (
                     <p className="mt-1 text-xs font-medium text-red-600">{phoneError}</p>
                   ) : (
-                    <p className="mt-1 text-xs text-slate-500">Hanya angka, diawali 08 atau 628 (10–15 digit).</p>
+                    <p className="mt-1 text-xs text-slate-500">Hanya angka, diawali 08 atau 628 (10–15 digit)</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="pay-status" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                    <CreditCard className="h-3.5 w-3.5" /> Status Pembayaran
+                  <label htmlFor="pay-status" className="mb-1.5 block text-sm font-medium text-slate-700">
+                    Status pembayaran
                   </label>
                   <select
                     id="pay-status"
@@ -513,13 +502,13 @@ export default function KasirPage() {
                     className={inputClass()}
                   >
                     <option value="lunas">Lunas</option>
-                    <option value="belum_lunas">Belum Lunas (Bayar Nanti)</option>
+                    <option value="belum_lunas">Belum lunas (bayar nanti)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label htmlFor="order-notes" className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                    <FileText className="h-3.5 w-3.5" /> Catatan Tambahan (Opsional)
+                  <label htmlFor="order-notes" className="mb-1.5 block text-sm font-medium text-slate-700">
+                    Catatan tambahan (opsional)
                   </label>
                   <textarea
                     id="order-notes"
@@ -535,15 +524,15 @@ export default function KasirPage() {
               {/* Total & Tombol Simpan */}
               <div className="border-t border-slate-100 pt-3">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-sm font-medium text-slate-600">Total Pembayaran</span>
-                  <span className="text-xl font-bold tabular-nums text-slate-900">
+                  <span className="text-sm font-medium text-slate-600">Total pembayaran</span>
+                  <span className="text-xl font-semibold tabular-nums text-slate-900">
                     {rupiah(totalPrice)}
                   </span>
                 </div>
                 <button
                   type="submit"
                   disabled={submitting || cart.length === 0}
-                  className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-base font-semibold text-slate-950 transition-colors duration-150 hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
@@ -551,7 +540,7 @@ export default function KasirPage() {
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="h-5 w-5" /> Simpan Order
+                      <CheckCircle2 className="h-5 w-5" /> Simpan order
                     </>
                   )}
                 </button>
@@ -566,21 +555,21 @@ export default function KasirPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 print:static print:bg-white print:p-0">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl print:shadow-none">
             <div className="text-center">
-              <h3 className="text-lg font-bold text-teal-700">LAUNDRY KINCLONG</h3>
-              <p className="text-xs text-slate-500">Nota Transaksi Digital</p>
+              <h3 className="text-lg font-semibold text-teal-700">Laundry Kinclong</h3>
+              <p className="text-xs text-slate-500">Nota transaksi digital</p>
               <p className="mt-1 font-mono text-sm font-semibold text-slate-800">{receipt.invoice_number}</p>
             </div>
 
             <div className="my-4 space-y-1 border-y border-dashed border-slate-200 py-3 text-xs text-slate-700">
-              <p><strong>Pelanggan:</strong> {receipt.customer_name}</p>
-              <p><strong>WhatsApp:</strong> {receipt.customer_phone}</p>
-              <p><strong>Masuk:</strong> {formatDateTimeID(receipt.created_at)}</p>
-              <p><strong>Estimasi Selesai:</strong> {formatDateTimeID(receipt.estimated_completion_at)}</p>
+              <p><span className="text-slate-500">Pelanggan:</span> {receipt.customer_name}</p>
+              <p><span className="text-slate-500">WhatsApp:</span> {receipt.customer_phone}</p>
+              <p><span className="text-slate-500">Masuk:</span> {formatDateTimeID(receipt.created_at)}</p>
+              <p><span className="text-slate-500">Estimasi selesai:</span> {formatDateTimeID(receipt.estimated_completion_at)}</p>
               <p>
-                <strong>Pembayaran:</strong>{' '}
-                {receipt.payment_status === 'lunas' ? 'Lunas' : 'Belum Lunas'}
+                <span className="text-slate-500">Pembayaran:</span>{' '}
+                {receipt.payment_status === 'lunas' ? 'Lunas' : 'Belum lunas'}
               </p>
-              {receipt.notes && <p><strong>Catatan:</strong> {receipt.notes}</p>}
+              {receipt.notes && <p><span className="text-slate-500">Catatan:</span> {receipt.notes}</p>}
             </div>
 
             <ul className="space-y-1.5 text-xs text-slate-700">
@@ -594,7 +583,7 @@ export default function KasirPage() {
               ))}
             </ul>
 
-            <div className="mt-3 flex justify-between border-t border-slate-200 pt-3 text-sm font-bold text-slate-900">
+            <div className="mt-3 flex justify-between border-t border-slate-200 pt-3 text-sm font-semibold text-slate-900">
               <span>Total</span>
               <span className="tabular-nums">{rupiah(receipt.total_price)}</span>
             </div>
@@ -603,9 +592,9 @@ export default function KasirPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 text-sm font-semibold text-white hover:bg-teal-700"
+                className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800"
               >
-                <Printer className="h-4 w-4" /> Cetak Nota
+                <Printer className="h-4 w-4" /> Cetak nota
               </button>
               <button
                 type="button"

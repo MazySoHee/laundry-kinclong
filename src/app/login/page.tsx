@@ -42,8 +42,8 @@ export default function LoginPage() {
   const [touched, setTouched] = useState({ email: false, password: false })
 
   const emailError =
-    touched.email && !/^\S+@\S+\.\S+$/.test(email) ? 'Masukkan email yang valid.' : ''
-  const passwordError = touched.password && !password ? 'Password wajib diisi.' : ''
+    touched.email && !/^\S+@\S+\.\S+$/.test(email) ? 'Masukkan email yang valid' : ''
+  const passwordError = touched.password && !password ? 'Password wajib diisi' : ''
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
@@ -59,7 +59,7 @@ export default function LoginPage() {
     })
 
     if (authError || !data.user) {
-      setError('Email atau password salah.')
+      setError('Email atau password salah')
       setLoading(false)
       return
     }
@@ -75,7 +75,7 @@ export default function LoginPage() {
     } else if (profile?.role === 'kasir') {
       router.push('/kasir')
     } else {
-      setError('Profil pengguna tidak ditemukan.')
+      setError('Profil pengguna tidak ditemukan')
       setLoading(false)
     }
   }
@@ -83,46 +83,41 @@ export default function LoginPage() {
   return (
     <div className="min-h-dvh bg-slate-50 lg:grid lg:grid-cols-2">
       {/* Panel branding */}
-      <aside className="relative overflow-hidden bg-gradient-to-br from-teal-600 to-cyan-600 px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))] text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
-        <div aria-hidden="true" className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/10" />
-
-        <div className="relative flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
-            <Shirt className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <span className="text-xl font-bold tracking-tight">Laundry Kinclong</span>
+      <aside className="bg-teal-700 px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))] text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
+        <div className="flex items-center gap-3">
+          <Shirt className="h-6 w-6" aria-hidden="true" />
+          <span className="text-xl font-semibold">Laundry Kinclong</span>
         </div>
 
-        <div className="relative hidden lg:block">
-          <h2 className="text-4xl font-bold leading-tight">
-            Kelola laundry
+        <div className="hidden lg:block">
+          <h2 className="text-4xl font-semibold leading-tight">
+            Dari cucian masuk
             <br />
-            lebih rapi & cepat.
+            sampai diambil,
+            <br />
+            semua tercatat
           </h2>
           <ul className="mt-8 space-y-4">
             {benefits.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3 text-teal-50">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                 {text}
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="relative hidden text-sm text-teal-50 lg:block">
-          Sistem Informasi Laundry Digital
+        <p className="hidden text-sm text-teal-50 lg:block">
+          Sistem informasi laundry digital
         </p>
       </aside>
 
       {/* Form login */}
       <main className="flex items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-bold text-slate-800">Masuk</h1>
+          <h1 className="text-2xl font-semibold text-slate-800">Masuk</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Gunakan akun kasir atau pemilik untuk melanjutkan.
+            Gunakan akun kasir atau pemilik untuk melanjutkan
           </p>
 
           <form onSubmit={handleLogin} noValidate className="mt-6 space-y-5">
@@ -211,7 +206,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 text-base font-semibold text-white shadow-lg shadow-orange-500/20 transition duration-200 hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 text-base font-semibold text-slate-950 transition-[background-color,scale] duration-150 hover:bg-orange-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               {loading ? (
                 <>

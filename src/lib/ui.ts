@@ -6,31 +6,31 @@ export const STATUS_LIST: Status[] = ['masuk', 'proses', 'selesai', 'diambil']
 
 export const STATUS_CONFIG: Record<
   Status,
-  { label: string; icon: LucideIcon; box: string; badge: string }
+  { label: string; icon: LucideIcon; iconColor: string; badge: string }
 > = {
   masuk: {
     label: 'Masuk',
     icon: Inbox,
-    box: 'bg-indigo-50 text-indigo-600',
-    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    iconColor: 'text-sky-700',
+    badge: 'bg-sky-50 text-sky-700 border-sky-200',
   },
   proses: {
     label: 'Proses',
     icon: Waves,
-    box: 'bg-amber-50 text-amber-600',
+    iconColor: 'text-amber-700',
     badge: 'bg-amber-50 text-amber-700 border-amber-200',
   },
   selesai: {
     label: 'Selesai',
     icon: CheckCircle2,
-    box: 'bg-teal-50 text-teal-600',
+    iconColor: 'text-teal-700',
     badge: 'bg-teal-50 text-teal-700 border-teal-200',
   },
   diambil: {
     label: 'Diambil',
     icon: PackageCheck,
-    box: 'bg-cyan-50 text-cyan-600',
-    badge: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+    iconColor: 'text-slate-500',
+    badge: 'bg-slate-100 text-slate-600 border-slate-200',
   },
 }
 

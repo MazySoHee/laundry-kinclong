@@ -52,16 +52,16 @@ export function validateIndonesianPhone(phone: string): { valid: boolean; error?
   const cleaned = phone.trim()
 
   if (!cleaned) {
-    return { valid: false, error: 'Nomor WhatsApp wajib diisi.' }
+    return { valid: false, error: 'Nomor WhatsApp wajib diisi' }
   }
   if (!/^\d+$/.test(cleaned)) {
-    return { valid: false, error: 'Nomor WhatsApp hanya boleh berisi angka (0-9).' }
+    return { valid: false, error: 'Nomor WhatsApp hanya boleh berisi angka (0-9)' }
   }
   if (!/^(08|628)\d+$/.test(cleaned)) {
-    return { valid: false, error: 'Gunakan format nomor Indonesia yang valid (diawali 08 atau 628).' }
+    return { valid: false, error: 'Gunakan format nomor Indonesia yang valid (diawali 08 atau 628)' }
   }
   if (cleaned.length < 10 || cleaned.length > 15) {
-    return { valid: false, error: 'Panjang nomor WhatsApp harus 10 sampai 15 digit.' }
+    return { valid: false, error: 'Panjang nomor WhatsApp harus 10 sampai 15 digit' }
   }
 
   return { valid: true }
@@ -200,19 +200,19 @@ export function calculateDynamicEstimation(
   const notes: string[] = []
   if (cartKiloanKg > 0) {
     notes.push(
-      `Antrean Kiloan: ${activeKiloanKg.toFixed(1)} / ${kiloanCap} kg` +
+      `Antrean kiloan: ${activeKiloanKg.toFixed(1)} / ${kiloanCap} kg` +
         (kiloanDelayDays > 0 ? ` (+${kiloanDelayDays} hari antrean)` : ' (normal)')
     )
   }
   if (cartSatuanWeighted > 0) {
     notes.push(
-      `Antrean Satuan: ${activeSatuanWeighted} / ${satuanCap} poin` +
+      `Antrean satuan: ${activeSatuanWeighted} / ${satuanCap} poin` +
         (satuanDelayDays > 0 ? ` (+${satuanDelayDays} hari antrean)` : ' (normal)')
     )
   }
   if (cartExpressCount > 0) {
     notes.push(
-      `Antrean Express: ${activeExpressCount} / ${expressCap} slot` +
+      `Antrean express: ${activeExpressCount} / ${expressCap} slot` +
         (expressDelayHours > 0 ? ` (+${expressDelayHours} jam antrean)` : ' (tersedia)')
     )
   }

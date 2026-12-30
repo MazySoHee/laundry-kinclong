@@ -22,7 +22,6 @@ import {
   Eye,
   X,
   CreditCard,
-  FileText,
   CheckCircle2,
   MessageCircle,
 } from 'lucide-react'
@@ -44,9 +43,9 @@ type Order = {
 }
 
 const chipClass = (active: boolean) =>
-  `inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-3.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 motion-reduce:transition-none ${
+  `inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 motion-reduce:transition-none ${
     active
-      ? 'border-teal-600 bg-teal-600 text-white'
+      ? 'border-teal-700 bg-teal-700 text-white'
       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
   }`
 
@@ -56,9 +55,9 @@ function getServiceCategories(items: unknown): string {
   for (const raw of items as OrderItemData[]) {
     const c = (raw.category ?? '').toLowerCase()
     if (c === 'kiloan' || (raw.unit ?? '').toLowerCase() === 'kg') {
-      cats.add('Laundry Kiloan')
+      cats.add('Laundry kiloan')
     } else {
-      cats.add('Laundry Satuan')
+      cats.add('Laundry satuan')
     }
   }
   return Array.from(cats).join(', ')
@@ -142,7 +141,7 @@ export default function OrdersPage() {
       return
     }
 
-    show('success', `Status diubah ke ${STATUS_CONFIG[newStatus].label}.`)
+    show('success', `Status diubah ke ${STATUS_CONFIG[newStatus].label}`)
     await fetchOrders()
     setUpdatingId(null)
   }
@@ -157,12 +156,12 @@ export default function OrdersPage() {
       .eq('id', order.id)
 
     if (error) {
-      show('error', 'Gagal mengubah status pembayaran.')
+      show('error', 'Gagal mengubah status pembayaran')
       setUpdatingId(null)
       return
     }
 
-    show('success', `Status pembayaran diubah ke ${nextStatus === 'lunas' ? 'Lunas' : 'Belum Lunas'}.`)
+    show('success', `Status pembayaran diubah ke ${nextStatus === 'lunas' ? 'Lunas' : 'Belum lunas'}`)
     await fetchOrders()
     setUpdatingId(null)
   }
@@ -188,14 +187,14 @@ export default function OrdersPage() {
   return (
     <div className="min-h-dvh bg-slate-50">
       <AppHeader
-        title="Daftar Cucian"
+        title="Daftar cucian"
         subtitle="Kelola status & detail order pelanggan"
         icon={ClipboardList}
         action={
           <Link href="/kasir" className={headerButtonClass}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Kembali ke Kasir</span>
-            <span className="sr-only sm:hidden">Kembali ke Kasir</span>
+            <span className="hidden sm:inline">Kembali ke kasir</span>
+            <span className="sr-only sm:hidden">Kembali ke kasir</span>
           </Link>
         }
       />
@@ -268,7 +267,7 @@ export default function OrdersPage() {
             className="rounded-2xl border border-red-200 bg-red-50 px-4 py-10 text-center"
           >
             <AlertCircle className="mx-auto mb-2 h-8 w-8 text-red-500" aria-hidden="true" />
-            <p className="font-medium text-red-800">Data cucian gagal dimuat.</p>
+            <p className="font-medium text-red-800">Data cucian gagal dimuat</p>
             <button
               onClick={retry}
               className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-red-700 shadow-sm ring-1 ring-red-200 hover:bg-red-50"
@@ -282,15 +281,14 @@ export default function OrdersPage() {
             <p className="font-medium text-slate-700">Belum ada cucian</p>
             <p className="mt-1 text-sm">
               {orders.length === 0
-                ? 'Order baru dari halaman kasir akan muncul di sini.'
-                : 'Tidak ada cucian yang cocok dengan filter atau pencarian.'}
+                ? 'Order baru dari halaman kasir akan muncul di sini'
+                : 'Tidak ada cucian yang cocok dengan filter atau pencarian'}
             </p>
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visible.map((o) => {
               const cfg = STATUS_CONFIG[o.status]
-              const Icon = cfg.icon
               const itemCount = Array.isArray(o.items) ? o.items.length : 0
               const busy = updatingId === o.id
               const isPaid = (o.payment_status ?? 'lunas') === 'lunas'
@@ -301,28 +299,18 @@ export default function OrdersPage() {
                   className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${cfg.box}`}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="truncate font-semibold text-slate-800">{o.customer_name}</h2>
-                        <p className="text-xs font-medium tabular-nums text-teal-700">
-                          {o.invoice_number}
-                        </p>
-                      </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate font-semibold text-slate-800">{o.customer_name}</h2>
+                      <p className="text-xs tabular-nums text-slate-500">{o.invoice_number}</p>
                     </div>
                     <span
-                      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium ${cfg.badge}`}
+                      className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium ${cfg.badge}`}
                     >
-                      <Icon className="h-3 w-3" aria-hidden="true" />
                       {cfg.label}
                     </span>
                   </div>
 
-                  <div className="mt-4 space-y-1.5 text-sm text-slate-600">
+                  <div className="mt-4 flex-1 space-y-2 text-sm text-slate-600">
                     <p className="flex items-center gap-2">
                       <Phone className="h-4 w-4 text-slate-400" aria-hidden="true" />
                       <span className="tabular-nums">{o.customer_phone}</span>
@@ -347,7 +335,7 @@ export default function OrdersPage() {
                             : 'bg-amber-50 text-amber-700'
                         }`}
                       >
-                        {isPaid ? 'Lunas' : 'Belum Lunas'}
+                        {isPaid ? 'Lunas' : 'Belum lunas'}
                       </span>
                     </p>
 
@@ -360,16 +348,16 @@ export default function OrdersPage() {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+                        className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
                       >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        Kirim WA Sekarang
+                        Kirim WA sekarang
                       </a>
                     )}
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
-                    <p className="text-lg font-bold tabular-nums text-slate-800">
+                    <p className="text-lg font-semibold tabular-nums text-slate-800">
                       {rupiah(o.total_price)}
                     </p>
                     <div className="flex items-center gap-2">
@@ -378,7 +366,7 @@ export default function OrdersPage() {
                         onClick={() => setSelectedOrder(o)}
                         className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                       >
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Eye className="h-4 w-4" aria-hidden="true" />
                         Detail
                       </button>
 
@@ -421,8 +409,8 @@ export default function OrdersPage() {
           <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h2 id="detail-modal-title" className="text-lg font-bold text-slate-900">
-                  Detail Pemesanan
+                <h2 id="detail-modal-title" className="text-lg font-semibold text-slate-900">
+                  Detail pemesanan
                 </h2>
                 <p className="text-sm font-semibold text-teal-700">{selectedOrder.invoice_number}</p>
                 <p className="text-xs text-slate-400">ID: {selectedOrder.id}</p>
@@ -438,30 +426,30 @@ export default function OrdersPage() {
             </div>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5 rounded-xl bg-slate-50 p-3.5 text-sm">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Data Pelanggan
+              <div className="space-y-1.5 rounded-xl bg-slate-50 p-4 text-sm">
+                <p className="text-sm font-medium text-slate-500">
+                  Data pelanggan
                 </p>
                 <p className="text-slate-800">
-                  <strong>Nama:</strong> {selectedOrder.customer_name}
+                  <span className="text-slate-500">Nama:</span> {selectedOrder.customer_name}
                 </p>
                 <p className="text-slate-800">
-                  <strong>WhatsApp:</strong> {selectedOrder.customer_phone}
+                  <span className="text-slate-500">WhatsApp:</span> {selectedOrder.customer_phone}
                 </p>
                 <p className="text-slate-800">
-                  <strong>Jenis Layanan:</strong> {getServiceCategories(selectedOrder.items)}
+                  <span className="text-slate-500">Jenis layanan:</span> {getServiceCategories(selectedOrder.items)}
                 </p>
               </div>
 
-              <div className="space-y-1.5 rounded-xl bg-slate-50 p-3.5 text-sm">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Status & Pembayaran
+              <div className="space-y-1.5 rounded-xl bg-slate-50 p-4 text-sm">
+                <p className="text-sm font-medium text-slate-500">
+                  Status & pembayaran
                 </p>
                 <p className="text-slate-800">
-                  <strong>Status Pengerjaan:</strong> {STATUS_CONFIG[selectedOrder.status].label}
+                  <span className="text-slate-500">Status pengerjaan:</span> {STATUS_CONFIG[selectedOrder.status].label}
                 </p>
                 <div className="flex items-center gap-2 text-slate-800">
-                  <strong>Pembayaran:</strong>
+                  <span className="text-slate-500">Pembayaran:</span>
                   <span
                     className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
                       (selectedOrder.payment_status ?? 'lunas') === 'lunas'
@@ -469,7 +457,7 @@ export default function OrdersPage() {
                         : 'bg-amber-100 text-amber-800'
                     }`}
                   >
-                    {(selectedOrder.payment_status ?? 'lunas') === 'lunas' ? 'Lunas' : 'Belum Lunas'}
+                    {(selectedOrder.payment_status ?? 'lunas') === 'lunas' ? 'Lunas' : 'Belum lunas'}
                   </span>
                   <button
                     type="button"
@@ -477,7 +465,7 @@ export default function OrdersPage() {
                     onClick={() => togglePaymentStatus(selectedOrder)}
                     className="ml-auto inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-teal-700 hover:bg-teal-50"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    <CheckCircle2 className="h-4 w-4" />
                     Ubah
                   </button>
                 </div>
@@ -485,25 +473,25 @@ export default function OrdersPage() {
             </div>
 
             {/* Jadwal & Tracking Waktu */}
-            <div className="mt-4 grid gap-2 rounded-xl border border-slate-200/80 p-3.5 text-xs sm:grid-cols-2">
+            <div className="mt-4 grid gap-2 rounded-xl border border-slate-200/80 p-4 text-xs sm:grid-cols-2">
               <div>
-                <span className="text-slate-500">Tanggal Masuk:</span>
+                <span className="text-slate-500">Tanggal masuk:</span>
                 <p className="font-semibold text-slate-800">{formatDateTimeID(selectedOrder.created_at)}</p>
               </div>
               <div>
-                <span className="text-slate-500">Estimasi Selesai:</span>
+                <span className="text-slate-500">Estimasi selesai:</span>
                 <p className="font-semibold text-teal-700">
                   {formatDateTimeID(selectedOrder.estimated_completion_at)}
                 </p>
               </div>
               <div>
-                <span className="text-slate-500">Tanggal Selesai Aktual:</span>
+                <span className="text-slate-500">Tanggal selesai aktual:</span>
                 <p className="font-semibold text-slate-800">
                   {formatDateTimeID(selectedOrder.completed_at)}
                 </p>
               </div>
               <div>
-                <span className="text-slate-500">Tanggal Pengambilan:</span>
+                <span className="text-slate-500">Tanggal pengambilan:</span>
                 <p className="font-semibold text-slate-800">
                   {formatDateTimeID(selectedOrder.picked_up_at)}
                 </p>
@@ -512,8 +500,8 @@ export default function OrdersPage() {
 
             {/* Daftar Item Cucian */}
             <div className="mt-4">
-              <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                Daftar Item Cucian
+              <h3 className="mb-2 text-sm font-medium text-slate-500">
+                Daftar item cucian
               </h3>
               <div className="overflow-x-auto rounded-xl border border-slate-200/80">
                 <table className="w-full text-left text-sm">
@@ -521,7 +509,7 @@ export default function OrdersPage() {
                     <tr>
                       <th className="px-3 py-2">Layanan</th>
                       <th className="px-3 py-2">Harga</th>
-                      <th className="px-3 py-2">Qty / Berat</th>
+                      <th className="px-3 py-2">Qty / berat</th>
                       <th className="px-3 py-2 text-right">Subtotal</th>
                     </tr>
                   </thead>
@@ -549,15 +537,15 @@ export default function OrdersPage() {
                     ) : (
                       <tr>
                         <td colSpan={4} className="px-3 py-4 text-center text-xs text-slate-500">
-                          Rincian item tidak tersedia.
+                          Rincian item tidak tersedia
                         </td>
                       </tr>
                     )}
                   </tbody>
-                  <tfoot className="border-t border-slate-200 bg-slate-50 font-bold text-slate-900">
+                  <tfoot className="border-t border-slate-200 bg-slate-50 font-semibold text-slate-900">
                     <tr>
                       <td colSpan={3} className="px-3 py-2.5 text-right">
-                        Total Pembayaran
+                        Total pembayaran
                       </td>
                       <td className="px-3 py-2.5 text-right tabular-nums">
                         {rupiah(selectedOrder.total_price)}
@@ -569,11 +557,11 @@ export default function OrdersPage() {
             </div>
 
             {/* Catatan Tambahan */}
-            <div className="mt-4 rounded-xl bg-slate-50 p-3.5 text-sm">
-              <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <FileText className="h-3.5 w-3.5" /> Catatan Tambahan
+            <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm">
+              <p className="mb-1 text-sm font-medium text-slate-500">
+                Catatan tambahan
               </p>
-              <p className="text-slate-700">{selectedOrder.notes || 'Tidak ada catatan tambahan.'}</p>
+              <p className="text-slate-700">{selectedOrder.notes || 'Tidak ada catatan tambahan'}</p>
             </div>
 
             <div className="mt-5 flex justify-end">
